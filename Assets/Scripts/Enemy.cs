@@ -45,7 +45,7 @@ public class Enemy : MonoBehaviour
         if (dot > dotFOV && !Physics.Raycast(transform.position, player.transform.position, out hit, Vector3.Distance(transform.position, player.transform.position), ~playerMask))
         {
             suspicion = true;
-            //Debug.Log("I see you.");
+            Debug.Log("I see you.");
         }
 
         if(suspiciousCheck && dot > dotFOV && !Physics.Raycast(transform.position, player.transform.position, out hit, Vector3.Distance(transform.position, player.transform.position), ~playerMask))
@@ -53,7 +53,7 @@ public class Enemy : MonoBehaviour
             StopAllCoroutines();
             suspiciousCheck = false;
             cooldown = false;
-            //Debug.Log("I can still see you.");
+            Debug.Log("I can still see you.");
         }
     }
 
@@ -66,7 +66,7 @@ public class Enemy : MonoBehaviour
             if ((dot < dotFOV || Physics.Raycast(transform.position, player.transform.position, out hit, Vector3.Distance(transform.position, player.transform.position), ~playerMask)) && !cooldown)
             {
                 StartCoroutine("Wait");
-                //Debug.Log("Where'd you go...");
+                Debug.Log("Where'd you go...");
                 cooldown = true;
             }
             else if(!cooldown)
@@ -82,7 +82,7 @@ public class Enemy : MonoBehaviour
 
         if (dot < dotFOV || Physics.Raycast(transform.position, player.transform.position, out hit, Vector3.Distance(transform.position, player.transform.position), ~playerMask))
         {
-            //Debug.Log("Must have been the wind...");
+            Debug.Log("Must have been the wind...");
             suspicion = false;
             cooldown = false;
         }
